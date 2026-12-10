@@ -1,0 +1,27 @@
+# Ambiente virtual e caches
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Temporários e arquivos de sistema
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# CSVs grandes (> 50 MB) não devem ser versionados.
+# Hoje todos os CSVs têm menos de 50 MB (maior: 23 MB), então são versionados.
+# Se algum passar de 50 MB, adicione o caminho aqui. Exemplo:
+# dados/brutos/arquivo_grande.csv
+
+# Arquivos soltos na raiz que não fazem parte do projeto
+Anotacoes_Saude_Cardiovascular.docx
+Projeto_Avaliativo_-_Módulo_01.md
+upload/
+
+# Pastas e arquivos ocultos do ambiente (exceto este .gitignore)
+/.*
+!/.gitignore
