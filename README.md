@@ -39,9 +39,27 @@ Versão do Python: **3.12** (desenvolvido e testado com 3.12.16).
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate        # Linux/macOS
 pip install -r requirements.txt
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1     # se bloquear: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+pip install -r requirements.txt
+```
+
+**Alternativa com [uv](https://docs.astral.sh/uv/)** (testada no Windows; evita ativar o ambiente):
+
+```powershell
+uv venv --python 3.12
+uv pip install -r requirements.txt
+uv run python main.py
+```
+
+> Use Python 3.12. Versões muito novas (por exemplo, 3.15 em teste) podem não ter pacotes prontos das dependências.
 
 Dependências: pandas 3.1.2, numpy 2.5.5, matplotlib 3.11.2, seaborn 0.13.2 e scikit-learn 1.9.1.
 
@@ -52,6 +70,12 @@ python main.py
 ```
 
 O comando percorre toda a pipeline, do CSV bruto até os arquivos limpos e conferidos. O código de saída é 0 se todas as conferências passarem e 1 se alguma falhar.
+
+Para ver o relatório completo de inspeção no terminal (estrutura, ausentes, duplicidades e estatísticas), execute:
+
+```bash
+python -m pipeline_limpeza.leitor
+```
 
 Etapas, na ordem:
 1. Leitura do CSV bruto e geração dos 3 gráficos de inspeção.
