@@ -132,6 +132,8 @@ class PipelineLimpeza:
         raiz = logging.getLogger()
         raiz.handlers.clear()
         raiz.setLevel(logging.INFO)
+        # matplotlib emite avisos informativos ao plotar categorias; fora do log da pipeline
+        logging.getLogger("matplotlib").setLevel(logging.WARNING)
         for handler in (logging.FileHandler(self.arquivo_log, mode="w", encoding="utf-8"),
                         logging.StreamHandler()):
             handler.setFormatter(formato)
