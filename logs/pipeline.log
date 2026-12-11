@@ -1,0 +1,31 @@
+2026-12-02 00:07:08 | INFO    | [INÍCIO] Pipeline de limpeza | entrada: dados/brutos/Dataset_indicadores_cardiovasculares.csv
+2026-12-02 00:07:09 | INFO    | [1-LEITURA] 254880 linhas x 23 colunas lidas; ausentes: {'BMI': 5025, 'MentHlth': 804, 'PhysHlth': 2209}
+2026-12-02 00:07:10 | INFO    | Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-02 00:07:10 | INFO    | Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-02 00:07:13 | INFO    | Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-02 00:07:13 | INFO    | Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-02 00:07:14 | INFO    | [1-GRÁFICOS] 3 gráficos salvos em saidas: ['grafico_01_heartdisease.png', 'grafico_02_bmi.png', 'grafico_03_age.png']
+2026-12-02 00:07:15 | INFO    | [2-DUPLICATAS] 254880 -> 253680 linhas (1200 duplicatas exatas removidas)
+2026-12-02 00:07:15 | INFO    | [2-INVALIDOS] convertidos em NaN: {'HighBP==9': 650, 'Age==99': 400, 'BMI<0': 200, 'BMI>100': 500}
+2026-12-02 00:07:15 | INFO    | [2-ID] id_registro_didatico removido | 22 colunas restantes
+2026-12-02 00:07:15 | INFO    | [3-DIVISÃO] treino=202944 teste=50736 (semente=42, estratificado por alvo)
+2026-12-02 00:07:15 | INFO    | [3-DIVISÃO] ausentes treino: {'HighBP': 529, 'BMI': 4531, 'MentHlth': 638, 'PhysHlth': 1742, 'Age': 327} | teste: {'HighBP': 121, 'BMI': 1169, 'MentHlth': 162, 'PhysHlth': 458, 'Age': 73}
+2026-12-02 00:07:15 | INFO    | [4-IMPUTAÇÃO] valores aprendidos no TREINO: {'BMI': 27.0, 'MentHlth': 0.0, 'PhysHlth': 0.0, 'HighBP': 0.0, 'Age': 9.0}
+2026-12-02 00:07:15 | INFO    | [4-IMPUTAÇÃO] ausentes restantes: treino=0 teste=0
+2026-12-02 00:07:16 | INFO    | [4-TIPOS] todas as colunas convertidas para int64
+2026-12-02 00:07:17 | INFO    | Exportado: dados/processados/treino_limpo.csv | dados/processados/teste_limpo.csv
+2026-12-02 00:07:17 | INFO    | Conferência treino: 202944 linhas x 22 colunas
+2026-12-02 00:07:17 | INFO    | Conferência treino OK: dimensões iguais ao DataFrame em memória
+2026-12-02 00:07:17 | INFO    | Conferência treino OK: colunas idênticas
+2026-12-02 00:07:17 | INFO    | Conferência treino OK: zero nulos
+2026-12-02 00:07:17 | INFO    | Conferência treino OK: contém HeartDiseaseorAttack
+2026-12-02 00:07:17 | INFO    | Conferência teste: 50736 linhas x 22 colunas
+2026-12-02 00:07:17 | INFO    | Conferência teste OK: dimensões iguais ao DataFrame em memória
+2026-12-02 00:07:17 | INFO    | Conferência teste OK: colunas idênticas
+2026-12-02 00:07:17 | INFO    | Conferência teste OK: zero nulos
+2026-12-02 00:07:17 | INFO    | Conferência teste OK: contém HeartDiseaseorAttack
+2026-12-02 00:07:17 | INFO    | Proporção teste = 0.2000 | alvo=1 treino 0.0942, teste 0.0942
+2026-12-02 00:07:17 | INFO    | Conferência proporção OK: teste ≈ 20%
+2026-12-02 00:07:17 | INFO    | Conferência proporção OK: alvo estratificado (dif < 0.001)
+2026-12-02 00:07:18 | INFO    | [5-ENTRADA] CSV bruto preservado (hash idêntico)
+2026-12-02 00:07:18 | INFO    | [FIM] Pipeline concluída | conferências OK
