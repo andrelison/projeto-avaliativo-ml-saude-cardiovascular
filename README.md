@@ -84,6 +84,43 @@ Etapas, na ordem:
 4. Imputação com `fit` só no treino (mediana para `BMI`, `MentHlth`, `PhysHlth`; moda para `HighBP`, `Age`) e padronização para `int64`.
 5. Exportação e conferência automática dos arquivos.
 
+## Execução no Google Colab
+
+Em um notebook novo ([colab.research.google.com](https://colab.research.google.com)), execute uma célula por bloco:
+
+```python
+!git clone https://github.com/andrelison/projeto-avaliativo-ml-saude-cardiovascular.git
+%cd projeto-avaliativo-ml-saude-cardiovascular
+```
+
+```python
+!python --version
+!pip install -q -r requirements.txt
+```
+
+```python
+!python main.py
+```
+
+```python
+import pandas as pd
+from IPython.display import Image, display
+
+treino = pd.read_csv("dados/processados/treino_limpo.csv")
+teste = pd.read_csv("dados/processados/teste_limpo.csv")
+print(treino.shape, teste.shape)
+display(treino.head())
+for g in ["grafico_01_heartdisease", "grafico_02_bmi", "grafico_03_age"]:
+    display(Image(f"saidas/{g}.png"))
+!cat logs/pipeline.log
+```
+
+Observações:
+- O CSV bruto já está no repositório; não é preciso usar o Google Drive.
+- Se o Colab pedir para reiniciar a sessão após o `pip install`, reinicie e execute o `git clone` de novo.
+- Se a instalação do `requirements.txt` falhar por incompatibilidade com o Python do Colab, execute `!python main.py` direto com as bibliotecas já instaladas.
+- O Colab usa uma cópia temporária: nada do que for executado ali altera o repositório do GitHub.
+
 ## Saídas esperadas
 
 | Arquivo | Conteúdo |
